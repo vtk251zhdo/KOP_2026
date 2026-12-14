@@ -23,6 +23,7 @@ export const useFetch = (url) => {
           mal_id: item.id,
           rank: index + 1,
           title: item.attributes.canonicalTitle,
+          title_english: item.attributes.titles?.en || item.attributes.canonicalTitle,
           type: item.attributes.showType,
           episodes: item.attributes.episodeCount,
           score: parseFloat(item.attributes.averageRating) || 0

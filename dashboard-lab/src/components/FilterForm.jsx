@@ -1,14 +1,15 @@
-import React from 'react';
+import { useFilters } from '../contexts/FilterContext';
 
-const FilterForm = ({ filters, setFilters, onReset }) => {
+const FilterForm = () => {
+  const { filters, setFilters, resetFilters } = useFilters();
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFilters(prev => ({ ...prev, [name]: value }));
   };
 
   return (
-    <form style={{ display: 'flex', gap: '16px', marginBottom: '24px', alignItems: 'flex-end', flexWrap: 'wrap' }}>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+    <form className="filter-form" onSubmit={(event) => event.preventDefault()}>
+      <div className="filter-field">
         <label htmlFor="search">Пошук за назвою</label>
         <input
           id="search"
@@ -17,13 +18,12 @@ const FilterForm = ({ filters, setFilters, onReset }) => {
           placeholder="Наприклад: Naruto..."
           value={filters.search}
           onChange={handleChange}
-          style={{ padding: '8px', borderRadius: '4px', border: '1px solid #ccc' }}
         />
       </div>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+      <div className="filter-field">
         <label htmlFor="status">Статус</label>
-        <select name="status" id="status" value={filters.status} onChange={handleChange} style={{ padding: '8px', borderRadius: '4px' }}>
+        <select name="status" id="status" value={filters.status} onChange={handleChange}>
           <option value="">Всі статуси</option>
           <option value="current">Виходить зараз</option>
           <option value="finished">Завершено</option>
@@ -31,16 +31,16 @@ const FilterForm = ({ filters, setFilters, onReset }) => {
         </select>
       </div>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+      <div className="filter-field">
         <label htmlFor="sort">Сортування</label>
-        <select name="sort" id="sort" value={filters.sort} onChange={handleChange} style={{ padding: '8px', borderRadius: '4px' }}>
+        <select name="sort" id="sort" value={filters.sort} onChange={handleChange}>
           <option value="-averageRating">За рейтингом (спадання)</option>
           <option value="averageRating">За рейтингом (зростання)</option>
           <option value="-createdAt">Найновіші</option>
         </select>
       </div>
 
-      <button type="button" onClick={onReset} style={{ padding: '8px 16px', cursor: 'pointer', height: '35px' }}>
+      <button type="button" className="reset-button" onClick={resetFilters}>
         Скинути фільтри
       </button>
     </form>

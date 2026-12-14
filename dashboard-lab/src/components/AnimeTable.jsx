@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 const AnimeTable = ({ data }) => {
   const [sortConfig, setSortConfig] = useState({ key: 'rank', direction: 'asc' });
@@ -28,31 +29,32 @@ const AnimeTable = ({ data }) => {
     return sortConfig.direction === 'asc' ? ' ↑' : ' ↓';
   };
 
-  const thStyle = { padding: '12px', cursor: 'pointer', borderBottom: '2px solid #ccc', textAlign: 'left', background: '#f9f9f9' };
-  const tdStyle = { padding: '12px', borderBottom: '1px solid #eee' };
-
   return (
-    <div style={{ overflowX: 'auto', border: '1px solid #ccc', borderRadius: '8px' }}>
-      <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+    <div className="table-card">
+      <table className="anime-table">
         <thead>
           <tr>
-            <th onClick={() => requestSort('rank')} style={thStyle}>Ранг{getSortIcon('rank')}</th>
-            <th onClick={() => requestSort('title')} style={thStyle}>Назва{getSortIcon('title')}</th>
-            <th onClick={() => requestSort('type')} style={thStyle}>Тип{getSortIcon('type')}</th>
-            <th onClick={() => requestSort('episodes')} style={thStyle}>Епізоди{getSortIcon('episodes')}</th>
-            <th onClick={() => requestSort('score')} style={thStyle}>Оцінка{getSortIcon('score')}</th>
+            <th onClick={() => requestSort('rank')}>Ранг{getSortIcon('rank')}</th>
+            <th onClick={() => requestSort('title')}>Назва{getSortIcon('title')}</th>
+            <th onClick={() => requestSort('type')}>Тип{getSortIcon('type')}</th>
+            <th onClick={() => requestSort('episodes')}>Епізоди{getSortIcon('episodes')}</th>
+            <th onClick={() => requestSort('score')}>Оцінка{getSortIcon('score')}</th>
+            <th aria-label="Перехід"> </th>
           </tr>
         </thead>
         <tbody>
           {sortedAnime.map((anime) => (
-            <tr key={anime.mal_id} style={{ transition: 'background 0.2s' }}>
-              <td style={tdStyle}>#{anime.rank}</td>
-              <td style={tdStyle}>
-                <strong>{anime.title_english || anime.title}</strong>
+            <tr key={anime.mal_id}>
+              <td><span className="rank">#{anime.rank}</span></td>
+              <td>
+                <Link className="anime-name" to={`/item/${anime.mal_id}`}>
+                  {anime.title_english || anime.title}
+                </Link>
               </td>
-              <td style={tdStyle}>{anime.type}</td>
-              <td style={tdStyle}>{anime.episodes || 'Триває'}</td>
-              <td style={tdStyle}>⭐ {anime.score}</td>
+              <td><span className="type-badge">{anime.type || '—'}</span></td>
+              <td>{anime.episodes || 'Триває'}</td>
+              <td><span className="score">★ {anime.score ? anime.score.toFixed(1) : '—'}</span></td>
+              <td><Link className="row-arrow" to={`/item/${anime.mal_id}`} aria-label={`Деталі: ${anime.title}`}>→</Link></td>
             </tr>
           ))}
         </tbody>
