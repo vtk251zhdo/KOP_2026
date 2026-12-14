@@ -1,11 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { useAnimeStore, selectFavorites } from '../store/useAnimeStore';
 
 const ItemDetailsPage = () => {
   const { id } = useParams();
   const [item, setItem] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const favorites = useAnimeStore(selectFavorites);
+  const toggleFavorite = useAnimeStore((state) => state.toggleFavorite);
+  const isFavorite = favorites.some((item) => String(item.mal_id) === String(id));
 
   useEffect(() => {
     let active = true;
@@ -48,6 +52,15 @@ const ItemDetailsPage = () => {
   const poster = attributes.posterImage?.large || attributes.posterImage?.original;
   const title = attributes.titles?.en || attributes.canonicalTitle;
   const description = attributes.synopsis || 'Опис для цього тайтлу відсутній.';
+  const favoriteAnime = {
+    mal_id: Number(id),
+    rank: 0,
+    title,
+    title_english: title,
+    type: attributes.showType,
+    episodes: attributes.episodeCount,
+    score: parseFloat(attributes.averageRating) / 10 || 0,
+  };
 
   return (
     <article className="details-page">
@@ -62,6 +75,14 @@ const ItemDetailsPage = () => {
           <p className="eyebrow">{attributes.showType || 'Аніме'} · {attributes.status || 'Статус невідомий'}</p>
           <h1>{title}</h1>
           {attributes.titles?.ja_jp && <p className="original-title">{attributes.titles.ja_jp}</p>}
+          <button
+            type="button"
+            className={`details-favorite ${isFavorite ? 'active' : ''}`}
+            onClick={() => toggleFavorite(favoriteAnime)}
+          >
+            <span aria-hidden="true">{isFavorite ? '★' : '☆'}</span>
+            {isFavorite ? 'В обраному' : 'Додати в обране'}
+          </button>
 
           <div className="details-stats">
             <div><span>Рейтинг</span><strong>★ {attributes.averageRating ? (parseFloat(attributes.averageRating) / 10).toFixed(1) : '—'}</strong></div>

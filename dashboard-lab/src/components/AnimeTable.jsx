@@ -1,8 +1,11 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useAnimeStore, selectFavorites } from '../store/useAnimeStore';
 
 const AnimeTable = ({ data }) => {
   const [sortConfig, setSortConfig] = useState({ key: 'rank', direction: 'asc' });
+  const favorites = useAnimeStore(selectFavorites);
+  const toggleFavorite = useAnimeStore((state) => state.toggleFavorite);
 
   const sortedAnime = [...data].sort((a, b) => {
     let aValue = a[sortConfig.key];
@@ -39,6 +42,7 @@ const AnimeTable = ({ data }) => {
             <th onClick={() => requestSort('type')}>Тип{getSortIcon('type')}</th>
             <th onClick={() => requestSort('episodes')}>Епізоди{getSortIcon('episodes')}</th>
             <th onClick={() => requestSort('score')}>Оцінка{getSortIcon('score')}</th>
+            <th aria-label="Обране">Обране</th>
             <th aria-label="Перехід"> </th>
           </tr>
         </thead>
@@ -54,6 +58,16 @@ const AnimeTable = ({ data }) => {
               <td><span className="type-badge">{anime.type || '—'}</span></td>
               <td>{anime.episodes || 'Триває'}</td>
               <td><span className="score">★ {anime.score ? anime.score.toFixed(1) : '—'}</span></td>
+              <td>
+                <button
+                  type="button"
+                  className={`favorite-button ${favorites.some((item) => String(item.mal_id) === String(anime.mal_id)) ? 'active' : ''}`}
+                  onClick={() => toggleFavorite(anime)}
+                  aria-label={favorites.some((item) => String(item.mal_id) === String(anime.mal_id)) ? 'Видалити з обраного' : 'Додати в обране'}
+                >
+                  {favorites.some((item) => String(item.mal_id) === String(anime.mal_id)) ? '★' : '☆'}
+                </button>
+              </td>
               <td><Link className="row-arrow" to={`/item/${anime.mal_id}`} aria-label={`Деталі: ${anime.title}`}>→</Link></td>
             </tr>
           ))}

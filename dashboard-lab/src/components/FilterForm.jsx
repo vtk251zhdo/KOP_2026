@@ -1,10 +1,12 @@
-import { useFilters } from '../contexts/FilterContext';
+import { useAnimeStore, selectFilters } from '../store/useAnimeStore';
 
 const FilterForm = () => {
-  const { filters, setFilters, resetFilters } = useFilters();
+  const filters = useAnimeStore(selectFilters);
+  const setFilter = useAnimeStore((state) => state.setFilter);
+  const resetFilters = useAnimeStore((state) => state.resetFilters);
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFilters(prev => ({ ...prev, [name]: value }));
+    setFilter(name, value);
   };
 
   return (

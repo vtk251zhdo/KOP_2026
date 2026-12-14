@@ -1,13 +1,15 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import KpiCard from './KpiCard';
 import AnimeTable from './AnimeTable';
 import FilterForm from './FilterForm';
 import { useDebounce } from '../hooks/useDebounce';
 import { useFetch } from '../hooks/useFetch';
-import { useFilters } from '../contexts/FilterContext';
+import AnimeChart from './AnimeChart';
+import { useAnimeStore, selectFilters } from '../store/useAnimeStore';
 
 const DashboardContainer = () => {
-  const { filters } = useFilters();
+  const filters = useAnimeStore(selectFilters);
+  const setAnimeCache = useAnimeStore((state) => state.setAnimeCache);
   const debouncedSearch = useDebounce(filters.search, 500);
 
   const apiUrl = useMemo(() => {
@@ -24,6 +26,10 @@ const DashboardContainer = () => {
   }, [debouncedSearch, filters.status, filters.sort]);
 
   const { data, loading, error } = useFetch(apiUrl);
+
+  useEffect(() => {
+    if (!loading && !error) setAnimeCache(data);
+  }, [data, loading, error, setAnimeCache]);
 
   const topAnime = data?.length > 0 ? data.reduce((prev, current) => (prev.score > current.score ? prev : current)) : null;
   const avgScore = data?.length > 0 ? (data.reduce((acc, anime) => acc + anime.score, 0) / data.length).toFixed(2) : 0;
@@ -47,6 +53,7 @@ const DashboardContainer = () => {
             <KpiCard title="Середній рейтинг" value={avgScore} trend="Live" />
             <KpiCard title="TV Серіалів" value={tvSeriesCount} trend={`З ${data.length} тайтлів`} />
           </div>
+          <AnimeChart data={data} />
           <AnimeTable data={data} />
         </>
       )}

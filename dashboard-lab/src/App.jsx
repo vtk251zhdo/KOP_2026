@@ -1,11 +1,16 @@
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
+import { useEffect } from 'react';
 import DashboardPage from './pages/DashboardPage';
 import ItemDetailsPage from './pages/ItemDetailsPage';
-import { ThemeProvider, useTheme } from './contexts/ThemeContext';
-import { FilterProvider } from './contexts/FilterContext';
+import { useAnimeStore, selectTheme } from './store/useAnimeStore';
 
 const AppShell = () => {
-  const { theme, toggleTheme } = useTheme();
+  const theme = useAnimeStore(selectTheme);
+  const toggleTheme = useAnimeStore((state) => state.toggleTheme);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
 
   return (
     <div className="app-shell">
@@ -33,13 +38,9 @@ const AppShell = () => {
 
 function App() {
   return (
-    <ThemeProvider>
-      <FilterProvider>
-        <BrowserRouter>
-          <AppShell />
-        </BrowserRouter>
-      </FilterProvider>
-    </ThemeProvider>
+    <BrowserRouter>
+      <AppShell />
+    </BrowserRouter>
   );
 }
 

@@ -87,6 +87,17 @@ a { color: inherit; }
 .type-badge { display: inline-flex; align-items: center; height: 26px; padding: 0 8px; border-radius: 6px; background: var(--surface-soft); color: var(--muted); font-size: 12px; }
 .score { color: #a66b13; font-weight: 800; }
 :root[data-theme="dark"] .score { color: #e5b66f; }
+.favorite-button { width: 34px; height: 34px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer; font-size: 20px; }
+.favorite-button:hover, .favorite-button.active { background: var(--accent-soft); color: #b57a16; }
+.chart-card { margin: 18px 0; padding: 20px 22px 8px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.chart-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.chart-header h2 { margin: 0; font-size: 20px; }
+.chart-switch { display: inline-flex; padding: 3px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-soft); }
+.chart-switch button { height: 34px; border: 0; border-radius: 6px; padding: 0 10px; background: transparent; color: var(--muted); cursor: pointer; }
+.chart-switch button.active { background: var(--surface); color: var(--text); box-shadow: 0 2px 8px rgba(32, 43, 63, 0.08); }
+.chart-area { height: 260px; margin-top: 12px; }
+.chart-tooltip { display: flex; flex-direction: column; gap: 3px; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); box-shadow: var(--shadow); color: var(--text); font-size: 12px; }
+.chart-tooltip span { color: var(--accent); }
 .row-arrow { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 7px; text-decoration: none; color: var(--muted); }
 .row-arrow:hover { background: var(--surface); color: var(--accent); }
 
@@ -109,6 +120,9 @@ a { color: inherit; }
 .poster-placeholder { height: 100%; display: grid; place-items: center; color: var(--accent); font-size: 80px; font-weight: 850; }
 .details-summary { min-width: 0; }
 .original-title { margin: 10px 0 0; color: var(--muted); }
+.details-favorite { margin-top: 18px; height: 42px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--border); border-radius: 8px; padding: 0 14px; background: var(--surface); color: var(--text); cursor: pointer; }
+.details-favorite span { color: #b57a16; font-size: 18px; }
+.details-favorite.active { border-color: var(--accent); background: var(--accent-soft); }
 .details-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 120px)); gap: 10px; margin: 26px 0; }
 .details-stats div { display: flex; flex-direction: column; gap: 5px; padding: 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
 .details-stats span { color: var(--muted); font-size: 11px; }
