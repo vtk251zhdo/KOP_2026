@@ -6,6 +6,8 @@ import { useDebounce } from '../hooks/useDebounce';
 import { useFetch } from '../hooks/useFetch';
 import AnimeChart from './AnimeChart';
 import { useAnimeStore, selectFilters } from '../store/useAnimeStore';
+import { Spinner } from '../design-system/atoms/Spinner';
+import { Card } from '../design-system/atoms/Card';
 
 const DashboardContainer = () => {
   const filters = useAnimeStore(selectFilters);
@@ -41,9 +43,9 @@ const DashboardContainer = () => {
       <FilterForm />
 
       {}
-      {loading && <div className="loading-state"><span className="loader"></span><p>Завантаження каталогу...</p></div>}
-      {error && <div className="empty-state">Не вдалося завантажити дані: {error}</div>}
-      {!loading && !error && data.length === 0 && <div className="empty-state">Нічого не знайдено за цими фільтрами.</div>}
+      {loading && <Card as="div" className="loading-state"><Spinner size="lg" /><p>Завантаження каталогу...</p></Card>}
+      {error && <Card as="div" className="empty-state">Не вдалося завантажити дані: {error}</Card>}
+      {!loading && !error && data.length === 0 && <Card as="div" className="empty-state">Нічого не знайдено за цими фільтрами.</Card>}
 
       {}
       {!loading && !error && data.length > 0 && (

@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useAnimeStore, selectFavorites } from '../store/useAnimeStore';
+import { Card } from '../design-system/atoms/Card';
+import { Button } from '../design-system/atoms/Button';
+import { Spinner } from '../design-system/atoms/Spinner';
 
 const ItemDetailsPage = () => {
   const { id } = useParams();
@@ -35,16 +38,16 @@ const ItemDetailsPage = () => {
     return () => { active = false; };
   }, [id]);
 
-  if (loading) return <div className="details-state"><span className="loader"></span><p>Завантаження деталей...</p></div>;
+  if (loading) return <Card as="div" className="details-state"><Spinner size="lg" /><p>Завантаження деталей...</p></Card>;
 
   if (error || !item) {
     return (
-      <div className="details-state not-found">
+      <Card as="div" className="details-state not-found">
         <span className="state-code">404</span>
         <h1>Аніме не знайдено</h1>
         <p>Елемента з ідентифікатором <strong>{id}</strong> немає в каталозі.</p>
         <Link className="button-link" to="/">← Назад до каталогу</Link>
-      </div>
+      </Card>
     );
   }
 
@@ -75,14 +78,16 @@ const ItemDetailsPage = () => {
           <p className="eyebrow">{attributes.showType || 'Аніме'} · {attributes.status || 'Статус невідомий'}</p>
           <h1>{title}</h1>
           {attributes.titles?.ja_jp && <p className="original-title">{attributes.titles.ja_jp}</p>}
-          <button
+          <Button
+            variant={isFavorite ? 'primary' : 'secondary'}
+            size="md"
             type="button"
             className={`details-favorite ${isFavorite ? 'active' : ''}`}
             onClick={() => toggleFavorite(favoriteAnime)}
           >
             <span aria-hidden="true">{isFavorite ? '★' : '☆'}</span>
             {isFavorite ? 'В обраному' : 'Додати в обране'}
-          </button>
+          </Button>
 
           <div className="details-stats">
             <div><span>Рейтинг</span><strong>★ {attributes.averageRating ? (parseFloat(attributes.averageRating) / 10).toFixed(1) : '—'}</strong></div>

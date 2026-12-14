@@ -10,6 +10,8 @@ import {
   ResponsiveContainer,
 } from 'recharts';
 import { useAnimeStore, selectChartType } from '../store/useAnimeStore';
+import { Card } from '../design-system/atoms/Card';
+import { Button } from '../design-system/atoms/Button';
 
 const getEpisodeDistribution = (data) => {
   const bins = [
@@ -44,27 +46,31 @@ const AnimeChart = ({ data }) => {
   const chartData = getEpisodeDistribution(data);
 
   return (
-    <section className="chart-card">
+    <Card as="section" className="chart-card">
       <div className="chart-header">
         <div>
           <p className="eyebrow">Аналітика вибірки</p>
           <h2>Розподіл за кількістю епізодів</h2>
         </div>
         <div className="chart-switch" aria-label="Тип графіка">
-          <button
+          <Button
+            variant="ghost"
+            size="sm"
             type="button"
             className={chartType === 'bar' ? 'active' : ''}
             onClick={() => setChartType('bar')}
           >
             Стовпці
-          </button>
-          <button
+          </Button>
+          <Button
+            variant="ghost"
+            size="sm"
             type="button"
             className={chartType === 'line' ? 'active' : ''}
             onClick={() => setChartType('line')}
           >
             Лінія
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -89,7 +95,7 @@ const AnimeChart = ({ data }) => {
           )}
         </ResponsiveContainer>
       </div>
-    </section>
+    </Card>
   );
 };
 

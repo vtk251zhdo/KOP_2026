@@ -1,11 +1,5 @@
-const KpiCard = ({ title, value, trend }) => {
-  return (
-    <div className="kpi-card">
-      <p>{title}</p>
-      <strong>{value}</strong>
-      {trend && <span>{trend}</span>}
-    </div>
-  );
-};
+import { KpiCard as DsKpiCard } from '../design-system/molecules/KpiCard';
+
+const KpiCard = (props) => <DsKpiCard {...props} />;
 
 export default KpiCard;

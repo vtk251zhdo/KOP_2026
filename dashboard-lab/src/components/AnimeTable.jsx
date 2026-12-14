@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAnimeStore, selectFavorites } from '../store/useAnimeStore';
+import { Card } from '../design-system/atoms/Card';
+import { Badge } from '../design-system/atoms/Badge';
+import { Button } from '../design-system/atoms/Button';
 
 const AnimeTable = ({ data }) => {
   const [sortConfig, setSortConfig] = useState({ key: 'rank', direction: 'asc' });
@@ -33,7 +36,7 @@ const AnimeTable = ({ data }) => {
   };
 
   return (
-    <div className="table-card">
+    <Card as="div" className="table-card">
       <table className="anime-table">
         <thead>
           <tr>
@@ -55,25 +58,26 @@ const AnimeTable = ({ data }) => {
                   {anime.title_english || anime.title}
                 </Link>
               </td>
-              <td><span className="type-badge">{anime.type || '—'}</span></td>
+              <td><Badge tone="neutral">{anime.type || '—'}</Badge></td>
               <td>{anime.episodes || 'Триває'}</td>
               <td><span className="score">★ {anime.score ? anime.score.toFixed(1) : '—'}</span></td>
               <td>
-                <button
-                  type="button"
+                <Button
+                  variant="icon"
+                  size="sm"
                   className={`favorite-button ${favorites.some((item) => String(item.mal_id) === String(anime.mal_id)) ? 'active' : ''}`}
                   onClick={() => toggleFavorite(anime)}
                   aria-label={favorites.some((item) => String(item.mal_id) === String(anime.mal_id)) ? 'Видалити з обраного' : 'Додати в обране'}
                 >
                   {favorites.some((item) => String(item.mal_id) === String(anime.mal_id)) ? '★' : '☆'}
-                </button>
+                </Button>
               </td>
               <td><Link className="row-arrow" to={`/item/${anime.mal_id}`} aria-label={`Деталі: ${anime.title}`}>→</Link></td>
             </tr>
           ))}
         </tbody>
       </table>
-    </div>
+    </Card>
   );
 };
 
